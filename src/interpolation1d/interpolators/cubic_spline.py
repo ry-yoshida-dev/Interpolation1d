@@ -3,11 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import cast, override
 
+from array_type import FloatArray
 from scipy.interpolate import CubicSpline
 
 from ..interpolator import Interpolator
 from ..spline_boundary import SplineBoundary
-from ..types import FloatArray
 
 
 @dataclass(frozen=True, kw_only=True)

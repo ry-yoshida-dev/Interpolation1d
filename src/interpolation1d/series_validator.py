@@ -3,9 +3,8 @@ from __future__ import annotations
 from typing import cast
 
 import numpy as np
+from array_type import IntegerArray, NumericArray
 from numpy.typing import NDArray
-
-from .types import IndexArray, ValueArray
 
 # Every integer up to 2**53 in magnitude is exact in float64, which the methods compute in
 # and into which integer values are converted.
@@ -18,13 +17,13 @@ class SeriesValidator:
     """
 
     @staticmethod
-    def require_indices(indices: IndexArray) -> None:
+    def require_indices(indices: IntegerArray) -> None:
         """
         Check that observation indices are strictly increasing integers.
 
         Parameters
         ----------
-        indices : IndexArray
+        indices : IntegerArray
             The index of each observation.
 
         Raises
@@ -57,13 +56,13 @@ class SeriesValidator:
             )
 
     @staticmethod
-    def require_values(values: ValueArray, *, n_observations: int) -> None:
+    def require_values(values: NumericArray, *, n_observations: int) -> None:
         """
         Check that observed values are finite numbers, one entry per observation.
 
         Parameters
         ----------
-        values : ValueArray
+        values : NumericArray
             The observed values with shape ``(n_observations, *value_shape)``.
         n_observations : int
             The number of observation indices.
@@ -136,7 +135,7 @@ class SeriesValidator:
             raise ValueError(f"span must be within ±2**53, got {span}")
 
     @staticmethod
-    def _require_plain_array(name: str, array: IndexArray | ValueArray) -> None:
+    def _require_plain_array(name: str, array: IntegerArray | NumericArray) -> None:
         if not isinstance(cast(object, array), np.ndarray):
             raise TypeError(
                 f"{name} must be a NumPy array, got {type(array).__name__}; convert it with np.asarray"

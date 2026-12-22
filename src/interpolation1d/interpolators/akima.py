@@ -3,10 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import cast, override
 
+from array_type import FloatArray
 from scipy.interpolate import Akima1DInterpolator
 
 from ..interpolator import Interpolator
-from ..types import FloatArray
 
 
 @dataclass(frozen=True, kw_only=True)

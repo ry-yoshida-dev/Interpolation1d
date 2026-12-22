@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import FloatArray
 from numpy.typing import NDArray
 
 from ..interpolator import Interpolator
-from ..types import FloatArray
 
 
 @dataclass(frozen=True, kw_only=True)

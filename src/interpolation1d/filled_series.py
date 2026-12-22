@@ -3,9 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import FloatArray
 from numpy.typing import NDArray
-
-from .types import FloatArray
 
 
 @dataclass(frozen=True)

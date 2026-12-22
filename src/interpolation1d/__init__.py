@@ -1,3 +1,5 @@
+from array_type import FloatArray, IntegerArray, NumericArray
+
 from .extrapolation import Extrapolation
 from .filled_series import FilledSeries
 from .interpolator import Interpolator
@@ -11,7 +13,6 @@ from .interpolators import (
     PreviousInterpolator,
 )
 from .spline_boundary import SplineBoundary
-from .types import FloatArray, IndexArray, ValueArray
 
 __all__ = [
     "AkimaInterpolator",
@@ -19,13 +20,13 @@ __all__ = [
     "Extrapolation",
     "FilledSeries",
     "FloatArray",
-    "IndexArray",
+    "IntegerArray",
     "Interpolator",
     "LinearInterpolator",
     "NearestInterpolator",
     "NextInterpolator",
+    "NumericArray",
     "PchipInterpolator",
     "PreviousInterpolator",
     "SplineBoundary",
-    "ValueArray",
 ]

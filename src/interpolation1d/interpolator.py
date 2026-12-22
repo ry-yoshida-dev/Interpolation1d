@@ -5,12 +5,12 @@ from dataclasses import dataclass
 from typing import cast
 
 import numpy as np
+from array_type import FloatArray, IntegerArray, NumericArray
 from numpy.typing import NDArray
 
 from .extrapolation import Extrapolation
 from .filled_series import FilledSeries
 from .series_validator import SeriesValidator
-from .types import FloatArray, IndexArray, ValueArray
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -54,17 +54,17 @@ class Interpolator(ABC):
         """
 
     def fill(
-        self, indices: IndexArray, values: ValueArray, *, span: range | None = None
+        self, indices: IntegerArray, values: NumericArray, *, span: range | None = None
     ) -> FilledSeries:
         """
         Give every index in a span a value, estimating those not observed.
 
         Parameters
         ----------
-        indices : IndexArray
+        indices : IntegerArray
             The index of each observation, such as a frame number, strictly
             increasing.
-        values : ValueArray
+        values : NumericArray
             The observed values with shape ``(len(indices), *value_shape)``.
         span : range | None
             The indices to fill, increasing. None means every index from the first

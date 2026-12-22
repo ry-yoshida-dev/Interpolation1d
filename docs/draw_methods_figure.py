@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
+#     "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
 #     "interpolation-1d",
 #     "matplotlib-utilities",
 #     "numpy>=2.2",
@@ -30,6 +31,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import numpy as np
+from array_type import Float64Array
 from matplotlib_utilities import (
     GraphAxis,
     GraphLayout,
@@ -58,8 +60,7 @@ INK: str = "#0b0b0b"
 MUTED: str = "#8a8984"
 FILLED: str = "#2a78d6"
 
-FloatSeries = NDArray[np.float64]
-Signal = Callable[[FloatSeries], FloatSeries]
+Signal = Callable[[Float64Array], Float64Array]
 
 
 @dataclass(frozen=True)
@@ -109,7 +110,7 @@ class MethodComparisonFigure:
             ("PCHIP", PchipInterpolator()),
             ("Akima", AkimaInterpolator()),
         ]
-        situations: list[tuple[str, NDArray[np.int64], FloatSeries, Signal]] = [
+        situations: list[tuple[str, NDArray[np.int64], Float64Array, Signal]] = [
             self._step_in_gap(),
             self._peak_in_gap(),
             self._spike(),
@@ -122,7 +123,7 @@ class MethodComparisonFigure:
                 figsize=(12.0, 14.0), dpi=110, font_size=11, w_space=0.15, h_space=0.25
             ),
         )
-        fine: FloatSeries = np.linspace(self.span.start, self.span.stop - 1, 800)
+        fine: Float64Array = np.linspace(self.span.start, self.span.stop - 1, 800)
 
         for row, (method_name, method) in enumerate(methods):
             for column, (situation_name, observed, values, signal) in enumerate(
@@ -185,23 +186,23 @@ class MethodComparisonFigure:
         )
         maker.finalize(save_path=str(save_path), is_showing_result_enabled=False)
 
-    def _step_in_gap(self) -> tuple[str, NDArray[np.int64], FloatSeries, Signal]:
+    def _step_in_gap(self) -> tuple[str, NDArray[np.int64], Float64Array, Signal]:
         """
         Build a step at frame 25, between the observations at 20 and 30.
         """
 
-        def signal(frames: FloatSeries) -> FloatSeries:
+        def signal(frames: Float64Array) -> Float64Array:
             return np.where(frames >= 24.5, 1.0, 0.0)
 
         observed: NDArray[np.int64] = np.array([0, 10, 20, 30, 40], dtype=np.int64)
         return "Step in a gap", observed, signal(observed.astype(np.float64)), signal
 
-    def _peak_in_gap(self) -> tuple[str, NDArray[np.int64], FloatSeries, Signal]:
+    def _peak_in_gap(self) -> tuple[str, NDArray[np.int64], Float64Array, Signal]:
         """
         Build a bump peaking at frame 20, between the observations at 15 and 24.
         """
 
-        def signal(frames: FloatSeries) -> FloatSeries:
+        def signal(frames: Float64Array) -> Float64Array:
             return np.exp(-(((frames - 20.0) / 6.0) ** 2))
 
         observed: NDArray[np.int64] = np.array(
@@ -209,12 +210,12 @@ class MethodComparisonFigure:
         )
         return "Peak in a gap", observed, signal(observed.astype(np.float64)), signal
 
-    def _spike(self) -> tuple[str, NDArray[np.int64], FloatSeries, Signal]:
+    def _spike(self) -> tuple[str, NDArray[np.int64], Float64Array, Signal]:
         """
         Build a narrow spike at frame 20 on a flat signal observed every 4 frames.
         """
 
-        def signal(frames: FloatSeries) -> FloatSeries:
+        def signal(frames: Float64Array) -> Float64Array:
             return np.exp(-(((frames - 20.0) / 1.2) ** 2))
 
         observed: NDArray[np.int64] = np.arange(0, 41, 4, dtype=np.int64)

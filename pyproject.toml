@@ -30,6 +30,7 @@ dependencies = [
     "scipy>=1.16; python_version < '3.14'",
     "scipy>=1.16.1; python_version == '3.14'",
     "scipy>=1.18.1; python_version >= '3.15'",
+    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
 ]
 
 [project.urls]

@@ -11,12 +11,12 @@ from interpolation1d import (
     CubicSplineInterpolator,
     Extrapolation,
     FilledSeries,
-    IndexArray,
+    IntegerArray,
     LinearInterpolator,
     NearestInterpolator,
+    NumericArray,
     PchipInterpolator,
     SplineBoundary,
-    ValueArray,
 )
 
 INDICES: NDArray[np.int64] = np.array([0, 2, 5])
@@ -26,16 +26,16 @@ VALUES: NDArray[np.float64] = np.array([0.0, 2.0, 8.0])
 class TestIndices(unittest.TestCase):
     def test_rejects_what_is_not_an_integer_array(self) -> None:
         for indices in (
-            cast(IndexArray, cast(object, [0, 1, 2])),
-            cast(IndexArray, np.array([0.0, 1.0, 2.0])),
-            cast(IndexArray, np.array([False, True, True])),
+            cast(IntegerArray, cast(object, [0, 1, 2])),
+            cast(IntegerArray, np.array([0.0, 1.0, 2.0])),
+            cast(IntegerArray, np.array([False, True, True])),
             np.ma.masked_array(INDICES),
         ):
             with self.subTest(indices=indices), self.assertRaises(TypeError):
                 _ = LinearInterpolator().fill(indices, VALUES)
 
     def test_rejects_malformed_indices(self) -> None:
-        cases: dict[str, IndexArray] = {
+        cases: dict[str, IntegerArray] = {
             "1-D": INDICES.reshape(1, 3),
             "empty": np.array([], dtype=np.int64),
             "strictly increasing": np.array([0, 5, 2]),
@@ -72,9 +72,9 @@ class TestIndices(unittest.TestCase):
 class TestValues(unittest.TestCase):
     def test_rejects_what_is_not_a_numeric_array(self) -> None:
         for values in (
-            cast(ValueArray, cast(object, [0.0, 2.0, 8.0])),
-            cast(ValueArray, np.array([True, False, True])),
-            cast(ValueArray, np.array([1j, 2j, 3j])),
+            cast(NumericArray, cast(object, [0.0, 2.0, 8.0])),
+            cast(NumericArray, np.array([True, False, True])),
+            cast(NumericArray, np.array([1j, 2j, 3j])),
             np.ma.masked_array(VALUES),
         ):
             with self.subTest(values=values), self.assertRaises(TypeError):

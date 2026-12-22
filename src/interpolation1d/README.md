@@ -8,7 +8,6 @@ Gap filling for series observed at irregular integer indices. Each `Interpolator
 
 | Component | Description |
 |-----------|-------------|
-| [types.py](./types.py) | Type aliases for observation indices and values. |
 | [extrapolation.py](./extrapolation.py) | `Extrapolation`, how to fill indices outside the observations. |
 | [spline_boundary.py](./spline_boundary.py) | `SplineBoundary`, the end condition of a cubic spline. |
 | [series_validator.py](./series_validator.py) | `SeriesValidator`, runtime checks of observed series and spans. |

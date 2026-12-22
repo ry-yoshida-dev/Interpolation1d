@@ -8,8 +8,16 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-31T13:35:02.870465Z"
+exclude-newer = "2026-12-15T02:36:28.068103Z"
 exclude-newer-span = "P7D"
+
+[[package]]
+name = "array-type"
+version = "0.1.0"
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4#9000dfb88da405c2bff976895afdfff6a76096b4" }
+dependencies = [
+    { name = "numpy" },
+]
 
 [[package]]
 name = "ast-serialize"
@@ -191,6 +199,7 @@ name = "interpolation-1d"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
+    { name = "array-type" },
     { name = "numpy" },
     { name = "scipy" },
 ]
@@ -207,6 +216,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4" },
     { name = "numpy", marker = "python_full_version < '3.14'", specifier = ">=2.2" },
     { name = "numpy", marker = "python_full_version == '3.14.*'", specifier = ">=2.3.2" },
     { name = "numpy", marker = "python_full_version >= '3.15'", specifier = ">=2.5.2" },
