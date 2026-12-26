@@ -7,8 +7,8 @@ from array_type import FloatArray
 from parameter_validator import ParameterValidator
 from scipy.interpolate import CubicSpline
 
-from ..interpolator import Interpolator
-from ..spline_boundary import SplineBoundary
+from ...interpolator import Interpolator
+from .boundary import SplineBoundary
 
 
 @dataclass(frozen=True, kw_only=True)

@@ -11,8 +11,8 @@ from .interpolators import (
     NextInterpolator,
     PchipInterpolator,
     PreviousInterpolator,
+    SplineBoundary,
 )
-from .spline_boundary import SplineBoundary
 
 __all__ = [
     "AkimaInterpolator",

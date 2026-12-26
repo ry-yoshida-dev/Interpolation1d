@@ -12,6 +12,6 @@ The interpolation methods, each a frozen dataclass that validates its fields on 
 | [nearest.py](./nearest.py) | `NearestInterpolator`, the closest observation. |
 | [previous.py](./previous.py) | `PreviousInterpolator`, the latest earlier observation. |
 | [next.py](./next.py) | `NextInterpolator`, the earliest later observation. |
-| [cubic_spline.py](./cubic_spline.py) | `CubicSplineInterpolator`, a smooth cubic spline. |
+| [cubic_spline/](./cubic_spline/README.md) | `CubicSplineInterpolator`, a smooth cubic spline, with its `SplineBoundary`. |
 | [pchip.py](./pchip.py) | `PchipInterpolator`, a shape-preserving cubic. |
 | [akima.py](./akima.py) | `AkimaInterpolator`, a cubic with locally estimated slopes. |

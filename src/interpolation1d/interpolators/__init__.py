@@ -1,5 +1,5 @@
 from .akima import AkimaInterpolator
-from .cubic_spline import CubicSplineInterpolator
+from .cubic_spline import CubicSplineInterpolator, SplineBoundary
 from .linear import LinearInterpolator
 from .nearest import NearestInterpolator
 from .next import NextInterpolator
@@ -14,4 +14,5 @@ __all__ = [
     "NextInterpolator",
     "PchipInterpolator",
     "PreviousInterpolator",
+    "SplineBoundary",
 ]
