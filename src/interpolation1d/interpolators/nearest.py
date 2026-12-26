@@ -8,10 +8,11 @@ from array_type import FloatArray
 from numpy.typing import NDArray
 
 from ..interpolator import Interpolator
+from ..method import InterpolationMethod
 
 
 @dataclass(frozen=True, kw_only=True)
-class NearestInterpolator(Interpolator):
+class NearestInterpolator(Interpolator, method=InterpolationMethod.NEAREST):
     """
     The value of the closest observation, the earlier one when two are equally close.
     """

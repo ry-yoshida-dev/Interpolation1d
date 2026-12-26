@@ -1,0 +1,4 @@
+method: CubicSpline
+parameters:
+  extrapolation: reject
+  boundary: not-a-knot

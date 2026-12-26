@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import cast
+from typing import ClassVar, cast
 
 import numpy as np
 from array_type import FloatArray, IntegerArray, NumericArray
@@ -11,6 +11,7 @@ from parameter_validator import ParameterValidator
 
 from .extrapolation import Extrapolation
 from .filled_series import FilledSeries
+from .method import InterpolationMethod
 from .series_validator import SeriesValidator
 
 
@@ -22,8 +23,16 @@ class Interpolator(ABC):
     Observed indices keep their observed values exactly, and only the others are
     estimated.
 
+    A concrete method names its ``InterpolationMethod`` in the class statement,
+    such as ``class LinearInterpolator(Interpolator, method=InterpolationMethod.LINEAR)``,
+    which registers it so that ``InterpolatorConfig`` can build it from a config
+    section. Subclasses without a method, such as one-off variants, are not
+    registered.
+
     Attributes
     ----------
+    method : InterpolationMethod
+        The method of a registered subclass.
     extrapolation : Extrapolation
         How to fill requested indices before the first or after the last
         observation.
@@ -34,7 +43,42 @@ class Interpolator(ABC):
         If a field does not have its annotated type.
     """
 
+    method: ClassVar[InterpolationMethod]
+    _types: ClassVar[dict[InterpolationMethod, type[Interpolator]]] = {}
+
     extrapolation: Extrapolation = Extrapolation.REJECT
+
+    def __init_subclass__(cls, *, method: InterpolationMethod | None = None) -> None:
+        """Register a concrete method under its ``InterpolationMethod``."""
+        super().__init_subclass__()
+        if method is None:
+            return
+        if method in Interpolator._types:
+            raise TypeError(f"{method.value} already has an interpolator")
+        cls.method = method
+        Interpolator._types[method] = cls
+
+    @staticmethod
+    def type_of(method: InterpolationMethod) -> type[Interpolator]:
+        """
+        Get the interpolator registered for a method.
+
+        Parameters
+        ----------
+        method : InterpolationMethod
+            The method.
+
+        Returns
+        -------
+        type[Interpolator]
+            The registered interpolator.
+
+        Raises
+        ------
+        KeyError
+            If no interpolator is registered for the method.
+        """
+        return Interpolator._types[method]
 
     def __post_init__(self) -> None:
         ParameterValidator.require_instances(

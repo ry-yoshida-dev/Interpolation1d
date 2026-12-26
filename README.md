@@ -4,15 +4,15 @@
 
 Interpolation1d (`interpolation1d`) fills the gaps in a series observed at irregular integer indices, such as frame numbers with dropped frames. Give it the index of each observation and its value, an array of any shape, and it returns a value for every index. Observed values are kept exactly and only the gaps are estimated.
 
-| Method | Class | Smoothness | Overshoot between observations | Minimum observations |
-| --- | --- | --- | --- | --- |
-| Linear | `LinearInterpolator` | Continuous | None | 2 |
-| Nearest | `NearestInterpolator` | Steps | None | 1 |
-| Previous | `PreviousInterpolator` | Steps, using only the past | None | 1 |
-| Next | `NextInterpolator` | Steps | None | 1 |
-| Cubic spline | `CubicSplineInterpolator` | Continuous second derivative | Possible | 2 |
-| PCHIP | `PchipInterpolator` | Continuous first derivative | None, and monotonic data stays monotonic | 2 |
-| Akima | `AkimaInterpolator` | Continuous first derivative | Mild, and local to outliers | 2 |
+| Method | Class | Config `method` | Smoothness | Overshoot between observations | Minimum observations |
+| --- | --- | --- | --- | --- | --- |
+| Linear | `LinearInterpolator` | `Linear` | Continuous | None | 2 |
+| Nearest | `NearestInterpolator` | `Nearest` | Steps | None | 1 |
+| Previous | `PreviousInterpolator` | `Previous` | Steps, using only the past | None | 1 |
+| Next | `NextInterpolator` | `Next` | Steps | None | 1 |
+| Cubic spline | `CubicSplineInterpolator` | `CubicSpline` | Continuous second derivative | Possible | 2 |
+| PCHIP | `PchipInterpolator` | `PCHIP` | Continuous first derivative | None, and monotonic data stays monotonic | 2 |
+| Akima | `AkimaInterpolator` | `Akima` | Continuous first derivative | Mild, and local to outliers | 2 |
 
 Requested indices before the first or after the last observation are filled as `Extrapolation` says: rejected by default, or held, extended by the method, or left as NaN.
 
@@ -58,6 +58,25 @@ A `range` with a step resamples, here every other index:
 
 ```python
 filled = LinearInterpolator().fill(frames, positions, span=range(0, 10, 2))
+```
+
+Build a method from a Hydra config section that names it and its parameters. [src/interpolation1d/config/](src/interpolation1d/config/README.md) holds a preset of every method at its defaults:
+
+```yaml
+interpolator:
+  method: CubicSpline
+  parameters:
+    boundary: natural
+    extrapolation: hold
+```
+
+```python
+from dictconfig_handler import DictConfigHandler
+
+from interpolation1d import InterpolatorConfig
+
+config = DictConfigHandler(cfg).build_dataclass(InterpolatorConfig, "interpolator")
+filled = config.build_interpolator().fill(frames, positions)
 ```
 
 ## Development

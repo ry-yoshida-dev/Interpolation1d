@@ -8,10 +8,11 @@ from array_type import FloatArray
 from numpy.typing import NDArray
 
 from ..interpolator import Interpolator
+from ..method import InterpolationMethod
 
 
 @dataclass(frozen=True, kw_only=True)
-class PreviousInterpolator(Interpolator):
+class PreviousInterpolator(Interpolator, method=InterpolationMethod.PREVIOUS):
     """
     The value of the latest earlier observation, held until the next one.
 

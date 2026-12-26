@@ -8,10 +8,11 @@ from parameter_validator import ParameterValidator
 from scipy.interpolate import Akima1DInterpolator
 
 from ..interpolator import Interpolator
+from ..method import InterpolationMethod
 
 
 @dataclass(frozen=True, kw_only=True)
-class AkimaInterpolator(Interpolator):
+class AkimaInterpolator(Interpolator, method=InterpolationMethod.AKIMA):
     """
     A piecewise cubic whose slopes come from nearby observations only (Akima).
 

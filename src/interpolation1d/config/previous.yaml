@@ -1,0 +1,3 @@
+method: Previous
+parameters:
+  extrapolation: reject

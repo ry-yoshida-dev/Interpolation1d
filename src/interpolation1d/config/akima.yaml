@@ -1,0 +1,4 @@
+method: Akima
+parameters:
+  extrapolation: reject
+  is_modified: true

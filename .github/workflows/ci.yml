@@ -42,4 +42,5 @@ jobs:
           --with-editable .
           --with "pytest>=9.2"
           --with "hypothesis>=6.170"
+          --with "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@96b0b584648362812e3e9eb847f93c3fbbb1a67f"
           pytest

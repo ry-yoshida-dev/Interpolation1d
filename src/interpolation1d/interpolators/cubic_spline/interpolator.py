@@ -8,11 +8,12 @@ from parameter_validator import ParameterValidator
 from scipy.interpolate import CubicSpline
 
 from ...interpolator import Interpolator
+from ...method import InterpolationMethod
 from .boundary import SplineBoundary
 
 
 @dataclass(frozen=True, kw_only=True)
-class CubicSplineInterpolator(Interpolator):
+class CubicSplineInterpolator(Interpolator, method=InterpolationMethod.CUBIC_SPLINE):
     """
     A cubic spline whose first and second derivatives are continuous.
 

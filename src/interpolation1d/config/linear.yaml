@@ -1,0 +1,3 @@
+method: Linear
+parameters:
+  extrapolation: reject

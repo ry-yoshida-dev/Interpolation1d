@@ -1,0 +1,3 @@
+method: PCHIP
+parameters:
+  extrapolation: reject

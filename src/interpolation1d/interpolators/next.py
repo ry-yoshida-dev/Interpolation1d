@@ -8,10 +8,11 @@ from array_type import FloatArray
 from numpy.typing import NDArray
 
 from ..interpolator import Interpolator
+from ..method import InterpolationMethod
 
 
 @dataclass(frozen=True, kw_only=True)
-class NextInterpolator(Interpolator):
+class NextInterpolator(Interpolator, method=InterpolationMethod.NEXT):
     """
     The value of the earliest later observation.
 

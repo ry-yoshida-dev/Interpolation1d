@@ -7,10 +7,11 @@ from array_type import FloatArray
 from scipy.interpolate import PchipInterpolator as ScipyPchipInterpolator
 
 from ..interpolator import Interpolator
+from ..method import InterpolationMethod
 
 
 @dataclass(frozen=True, kw_only=True)
-class PchipInterpolator(Interpolator):
+class PchipInterpolator(Interpolator, method=InterpolationMethod.PCHIP):
     """
     A piecewise cubic that preserves the shape of the observations (PCHIP).
 

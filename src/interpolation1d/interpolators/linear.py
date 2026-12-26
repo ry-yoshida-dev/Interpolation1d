@@ -8,10 +8,11 @@ from array_type import FloatArray
 from numpy.typing import NDArray
 
 from ..interpolator import Interpolator
+from ..method import InterpolationMethod
 
 
 @dataclass(frozen=True, kw_only=True)
-class LinearInterpolator(Interpolator):
+class LinearInterpolator(Interpolator, method=InterpolationMethod.LINEAR):
     """
     A straight line between the observations on either side.
 
