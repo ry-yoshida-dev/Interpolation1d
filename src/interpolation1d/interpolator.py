@@ -7,6 +7,7 @@ from typing import cast
 import numpy as np
 from array_type import FloatArray, IntegerArray, NumericArray
 from numpy.typing import NDArray
+from parameter_validator import ParameterValidator
 
 from .extrapolation import Extrapolation
 from .filled_series import FilledSeries
@@ -36,10 +37,9 @@ class Interpolator(ABC):
     extrapolation: Extrapolation = Extrapolation.REJECT
 
     def __post_init__(self) -> None:
-        if not isinstance(cast(object, self.extrapolation), Extrapolation):
-            raise TypeError(
-                f"extrapolation must be an Extrapolation, got {type(self.extrapolation).__name__}"
-            )
+        ParameterValidator.require_instances(
+            Extrapolation, extrapolation=self.extrapolation
+        )
 
     @property
     @abstractmethod

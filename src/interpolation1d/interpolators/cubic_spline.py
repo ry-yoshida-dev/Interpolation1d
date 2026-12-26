@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import cast, override
+from typing import override
 
 from array_type import FloatArray
+from parameter_validator import ParameterValidator
 from scipy.interpolate import CubicSpline
 
 from ..interpolator import Interpolator
@@ -35,10 +36,7 @@ class CubicSplineInterpolator(Interpolator):
     @override
     def __post_init__(self) -> None:
         super().__post_init__()
-        if not isinstance(cast(object, self.boundary), SplineBoundary):
-            raise TypeError(
-                f"boundary must be a SplineBoundary, got {type(self.boundary).__name__}"
-            )
+        ParameterValidator.require_instances(SplineBoundary, boundary=self.boundary)
 
     @property
     @override

@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import cast, override
+from typing import override
 
 from array_type import FloatArray
+from parameter_validator import ParameterValidator
 from scipy.interpolate import Akima1DInterpolator
 
 from ..interpolator import Interpolator
@@ -34,10 +35,7 @@ class AkimaInterpolator(Interpolator):
     @override
     def __post_init__(self) -> None:
         super().__post_init__()
-        if not isinstance(cast(object, self.is_modified), bool):
-            raise TypeError(
-                f"is_modified must be a bool, got {type(self.is_modified).__name__}"
-            )
+        ParameterValidator.require_booleans(is_modified=self.is_modified)
 
     @property
     @override
