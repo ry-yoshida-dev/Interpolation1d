@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T12:11:45.274497Z"
+exclude-newer = "2026-12-19T12:11:45.600263Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -231,7 +231,7 @@ wheels = [
 
 [[package]]
 name = "interpolation-1d"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "array-type" },
