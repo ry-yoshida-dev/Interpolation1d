@@ -42,5 +42,14 @@ jobs:
           --with-editable .
           --with "pytest>=9.2"
           --with "hypothesis>=6.170"
-          --with "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@96b0b584648362812e3e9eb847f93c3fbbb1a67f"
+          --with dictconfig-handler
           pytest
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build --wheel
+      - run: uv venv --python 3.12
+      - run: uv pip install dist/*.whl --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
+      - run: .venv/bin/python -c "import interpolation1d"
