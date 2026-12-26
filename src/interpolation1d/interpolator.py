@@ -1,3 +1,5 @@
+"""Interpolator, the base class of the interpolation methods."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -81,6 +83,7 @@ class Interpolator(ABC):
         return Interpolator._types[method]
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_instances(
             Extrapolation, extrapolation=self.extrapolation
         )

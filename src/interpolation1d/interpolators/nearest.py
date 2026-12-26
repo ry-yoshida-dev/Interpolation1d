@@ -1,3 +1,5 @@
+"""NearestInterpolator, the value of the closest observation."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -13,9 +15,7 @@ from ..method import InterpolationMethod
 
 @dataclass(frozen=True, kw_only=True)
 class NearestInterpolator(Interpolator, method=InterpolationMethod.NEAREST):
-    """
-    The value of the closest observation, the earlier one when two are equally close.
-    """
+    """The value of the closest observation, the earlier one when two are equally close."""
 
     @property
     @override

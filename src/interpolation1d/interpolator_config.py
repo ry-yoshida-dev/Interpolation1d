@@ -1,3 +1,5 @@
+"""InterpolatorConfig, an interpolation method and its settings from a config section."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field, fields
@@ -38,6 +40,7 @@ class InterpolatorConfig:
     parameters: dict[str, object | None] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         _ = self.build_interpolator()
 
     @override

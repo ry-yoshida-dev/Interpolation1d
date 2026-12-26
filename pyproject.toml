@@ -77,12 +77,11 @@ exclude-newer = "7 days"
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "D"]
-# Only public classes, methods, and functions need docstrings, and multi-line ones are the local style.
-ignore = ["E501", "D100", "D104", "D105", "D200"]
+select = ["E", "F", "W", "I", "UP", "B", "D", "ANN", "ISC001", "ISC002", "PGH003"]
+ignore = ["E501"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D"]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104"]

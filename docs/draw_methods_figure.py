@@ -187,9 +187,7 @@ class MethodComparisonFigure:
         maker.finalize(save_path=str(save_path), is_showing_result_enabled=False)
 
     def _step_in_gap(self) -> tuple[str, NDArray[np.int64], Float64Array, Signal]:
-        """
-        Build a step at frame 25, between the observations at 20 and 30.
-        """
+        """Build a step at frame 25, between the observations at 20 and 30."""
 
         def signal(frames: Float64Array) -> Float64Array:
             return np.where(frames >= 24.5, 1.0, 0.0)
@@ -198,9 +196,7 @@ class MethodComparisonFigure:
         return "Step in a gap", observed, signal(observed.astype(np.float64)), signal
 
     def _peak_in_gap(self) -> tuple[str, NDArray[np.int64], Float64Array, Signal]:
-        """
-        Build a bump peaking at frame 20, between the observations at 15 and 24.
-        """
+        """Build a bump peaking at frame 20, between the observations at 15 and 24."""
 
         def signal(frames: Float64Array) -> Float64Array:
             return np.exp(-(((frames - 20.0) / 6.0) ** 2))
@@ -211,9 +207,7 @@ class MethodComparisonFigure:
         return "Peak in a gap", observed, signal(observed.astype(np.float64)), signal
 
     def _spike(self) -> tuple[str, NDArray[np.int64], Float64Array, Signal]:
-        """
-        Build a narrow spike at frame 20 on a flat signal observed every 4 frames.
-        """
+        """Build a narrow spike at frame 20 on a flat signal observed every 4 frames."""
 
         def signal(frames: Float64Array) -> Float64Array:
             return np.exp(-(((frames - 20.0) / 1.2) ** 2))

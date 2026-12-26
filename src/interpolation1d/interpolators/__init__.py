@@ -1,3 +1,5 @@
+"""The interpolation methods."""
+
 from .akima import AkimaInterpolator
 from .cubic_spline import CubicSplineInterpolator, SplineBoundary
 from .linear import LinearInterpolator

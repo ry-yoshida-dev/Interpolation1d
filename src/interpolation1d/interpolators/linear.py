@@ -1,3 +1,5 @@
+"""LinearInterpolator, a straight line between neighboring observations."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

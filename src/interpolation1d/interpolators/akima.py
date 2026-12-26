@@ -1,3 +1,5 @@
+"""AkimaInterpolator, a piecewise cubic with locally estimated slopes."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

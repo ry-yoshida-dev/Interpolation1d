@@ -1,3 +1,5 @@
+"""CubicSplineInterpolator, a cubic spline with continuous second derivative."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

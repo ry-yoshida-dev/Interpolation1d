@@ -1,3 +1,5 @@
+"""NextInterpolator, the value of the earliest later observation."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

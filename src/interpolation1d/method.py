@@ -1,3 +1,5 @@
+"""InterpolationMethod, the name of each interpolation method in a config section."""
+
 from __future__ import annotations
 
 from enum import Enum

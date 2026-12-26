@@ -1,3 +1,5 @@
+"""Fill gaps in series observed at irregular integer indices."""
+
 from array_type import FloatArray, IntegerArray, NumericArray
 
 from .extrapolation import Extrapolation

@@ -1,3 +1,5 @@
+"""SeriesValidator, runtime checks of observed series and requested spans."""
+
 from __future__ import annotations
 
 from typing import cast
@@ -12,9 +14,7 @@ LARGEST_EXACT_INTEGER: int = 2**53
 
 
 class SeriesValidator:
-    """
-    Runtime checks of observed series and requested spans.
-    """
+    """Runtime checks of observed series and requested spans."""
 
     @staticmethod
     def require_indices(indices: IntegerArray) -> None:

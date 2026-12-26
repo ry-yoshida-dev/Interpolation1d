@@ -1,3 +1,5 @@
+"""SplineBoundary, the end condition of a cubic spline."""
+
 from __future__ import annotations
 
 from enum import Enum

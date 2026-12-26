@@ -1,3 +1,5 @@
+"""Extrapolation, how to fill indices outside the observations."""
+
 from __future__ import annotations
 
 from enum import Enum
